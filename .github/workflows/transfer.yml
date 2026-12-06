@@ -1,0 +1,23 @@
+name: Transfer
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/transfer.yml]
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git clone https://github.com/Shalobol111/ZapretGUI.git dst
+          git clone --depth 1 https://github.com/Shalobol111/zapret-gui-v2.git src
+          test "$(git -C src rev-parse HEAD)" = 69c3446098b97f789c093b0b94a86da56915d3ee
+          git -C src archive HEAD | tar -x -C dst
+          cd dst
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'ZapretGUI 2.2.1'
+          git push origin main
