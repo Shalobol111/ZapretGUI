@@ -218,5 +218,3 @@ CI (`.github/workflows`): проверки и сборка на каждый pus
   `service.bat` и `test zapret.ps1`, по которым построена логика программы.
 - [bol-van/zapret](https://github.com/bol-van/zapret) — сам zapret и `winws`.
 - [hyperion-cs/dpi-checkers](https://github.com/hyperion-cs/dpi-checkers) — набор целей DPI-теста.
-- Шрифты [Onest](https://fonts.google.com/specimen/Onest) и [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (OFL),
-  иконки в стиле [Lucide](https://lucide.dev) (ISC).
